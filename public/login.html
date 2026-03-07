@@ -1,0 +1,77 @@
+<!DOCTYPE html><!-- Informa ao navegador que estou usando HTML5 -->
+<html lang="pt-br"><!-- Informa que o idioma é português -->
+
+<head>
+    <meta charset="UTF-8"><!-- Codificação de caracteres para aceitar acentos -->
+    <title>Login - Acesso ao Histórico</title><!-- Título da página (aparece na aba do navegador) -->
+    <link rel="stylesheet" href="style.css"><!--
+        link conecta um arquivo externo.
+        Arquivo CSS de estilo do layout.        
+    -->
+</head>
+
+<body><!-- Corpo da página-->
+
+    <div class="container"><!--Cria um bloco de itens na pagina-->
+
+        <h2>Login para acessar o histórico</h2><!--Titulo-->
+
+        <!--Label é um texto que descreve algo na pagina.-->
+        <label>Senha</label>
+        <input type="password" id="senha" placeholder="Digite a senha">
+        <!-- input com legenda, onde o usuário escreve algo na pagina -->
+
+        <!--onclick executa uma função JavaScript quando o botão é clicado-->
+        <button onclick="verificarSenha()">Entrar</button>
+
+        <p id="mensagemErro" style="display:none;"></p><!--Variavel de mensagem-->
+    </div>
+
+    <script>
+        // função que verifica a senha
+        function verificarSenha() {
+            const senha = document.getElementById("senha").value //recebe valor informado
+            const mensagem = document.getElementById("mensagemErro")//recebe valor 
+            fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ senha })
+            })
+                .then(res => res.json())
+                .then(dados => {
+                    if (dados.acesso) {
+                        // senha correta → histórico
+                        window.location.href = "historico.html"
+                    } else {
+                        // mostra a mensagem de erro no modal
+                        const mensagem = document.getElementById("mensagemErro")
+
+if(dados.acesso){//se verdade
+    window.location.href = "historico.html"
+} else {
+    // adiciona a classe show para aparecer com animação
+    mensagem.textContent = "Senha incorreta! Tente novamente."
+    mensagem.style.display = "block"
+    mensagem.classList.add("show")
+
+    // depois de 3 segundos, desaparece suavemente
+    setTimeout(() => {
+        mensagem.classList.remove("show")
+        // opcional: esconder completamente após transição (500ms)
+        setTimeout(() => {
+            mensagem.style.display = "none"
+        }, 500)
+    }, 3000)
+}
+
+                    }
+                })
+
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!-- Informa ao navegador que estou usando HTML5 -->
+<!DOCTYPE html>
+<!-- Informa que o idioma é português -->
+<html lang="pt-br">
+
+<head>
+
+    <!-- Codificação de caracteres para aceitar acentos -->
+    <meta charset="UTF-8">
+
+    <!-- Título da página (aparece na aba do navegador) -->
+    <title>Calculadora de IMC</title>
+
+    <!--
+        link conecta um arquivo externo.
+        Arquivo CSS de estilo do layout.        
+    -->
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body> <!-- Corpo da página-->
+
+    <!-- Título principal da página -->
+    <h1>Calculadora de IMC</h1>
+
+    <!-- Parágrafo explicando o que a página faz -->
+    <p>Digite seus dados para calcular o IMC.</p>
+
+    <!--Cria uma tabela , tr  (linha), td  (coluna)-->
+    <h2>Classificação do IMC</h2>
+
+    <table border="1">
+
+        <!-- linha da tabela -->
+        <tr>
+            <td>IMC</td>
+            <td>Classificação</td>
+        </tr>
+
+        <tr class="abaixo">
+            <td>Menor que 18.5</td>
+            <td>Abaixo do peso</td>
+        </tr>
+
+        <tr class="normal">
+            <td>18.5 até 24.9</td>
+            <td>Peso normal</td>
+        </tr>
+
+        <tr class="sobrepeso">
+            <td>25 até 29.9</td>
+            <td>Sobrepeso</td>
+        </tr>
+
+        <tr class="obesidade">
+            <td>30 ou mais</td>
+            <td>Obesidade</td>
+        </tr>
+
+    </table>
+
+    <br><!-- br cria uma quebra de linha -->
+    <div class="container"><!--Cria um bloco de itens na pagina-->
+        <!--Label é um texto que descreve algo na pagina.-->
+        <label>Nome</label>
+        <!-- input onde o usuário escreve algo na pagina -->
+        <input id="nome" placeholder="Digite seu nome">
+        <br><br> 
+        <label>Peso (kg)</label>
+        <input type="number" id="peso">
+        <br><br>
+        <label>Altura (m)</label>
+        <input type="number" id="altura" step="0.01">
+        <br>
+        <!--onclick executa uma função JavaScript quando o botão é clicado-->
+        <button onclick="calcularIMC()">Calcular IMC</button>
+
+        <a href="login.html"><!--Link--><!-- botão que leva à página de histórico -->
+            <button>Ver histórico </button>
+        </a>
+        <p id="resultado"></p>
+        <!-- script conecta um arquivo JavaScript externo.-->
+        <script src="script.js"></script>
+    </div>
+
+</body>
+
+</html>

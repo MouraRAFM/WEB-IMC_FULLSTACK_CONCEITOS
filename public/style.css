@@ -1,0 +1,165 @@
+/* container principal: centraliza todo o conteúdo da página */
+/* container principal: centraliza todo o formulário */
+.container {
+    width: 300px;           /* largura fixa */
+    margin: 50px auto;      /* centraliza horizontal e dá espaço vertical */
+    text-align: center;     /* centraliza conteúdo horizontalmente */
+    font-family: Arial, sans-serif;
+}
+
+/* cada grupo label + input */
+.field-group {
+    margin-bottom: 15px;    /* espaço entre os campos */
+}
+
+/* estiliza os labels */
+label {
+    display: block;         /* cada label em linha separada */
+    margin-bottom: 5px;     /* espaço abaixo do label */
+    text-align: center;     /* centraliza o texto do label */
+}
+
+/* estiliza os inputs */
+input {
+    width: 100%;            /* ocupa toda a largura do container */
+    padding: 8px;           /* espaço interno */
+    box-sizing: border-box; /* evita quebrar layout */
+}
+
+/* estiliza o botão */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* 
+body representa toda a página.
+*/
+body {
+
+    /* define a fonte do texto */
+    font-family: Arial;
+
+    /* cor de fundo da página */
+    background-color: #f0f0f0;
+
+    /* centraliza o texto */
+    text-align: center;
+
+    /* espaço no topo da página */
+    margin-top: 50px;
+}
+
+/*
+Estilo aplicado aos campos de entrada
+*/
+input {
+
+    /* espaço interno */
+    padding: 5px;
+
+    /* largura do campo */
+    width: 150px;
+}
+
+/* estilização do botão */
+button{
+
+background-color: #4CAF50; /* cor de fundo verde */
+
+color: white; /* cor do texto */
+
+border: none; /* remove borda padrão */
+
+padding: 10px 20px; /* espaço interno do botão */
+
+font-size: 16px; /* tamanho da fonte */
+
+border-radius: 8px; /* deixa bordas arredondadas */
+
+cursor: pointer; /* muda o cursor para mão */
+
+margin-top: 10px; /* espaço acima do botão */
+
+transition: 0.3s; /* animação suave ao mudar estilo */
+display:block; /* transforma em bloco */
+
+margin:20px auto; /* centraliza horizontalmente */
+}
+/* efeito quando passa o mouse */
+button:hover{
+
+background-color: #45a049; /* verde mais escuro */
+
+transform: scale(1.05); /* aumenta levemente o botão */
+
+}
+/* 
+estilo geral da tabela
+*/
+table {
+
+    /* centraliza a tabela horizontalmente na página */
+    margin: auto;
+
+    /* remove o espaço entre as bordas das células */
+    border-collapse: collapse;
+
+    width:100%; /* ocupa toda largura */
+border-collapse: collapse; /* junta as bordas */
+}
+
+/*
+td representa cada célula da tabela
+(td = table data)
+*/
+td, th{
+border:1px solid #ccc; /* borda cinza */
+padding:8px; /* espaço interno */
+text-align:center; /* centraliza texto */
+}
+th{
+background:#333; /* fundo escuro */
+color:white; /* texto branco */
+}
+/* linha abaixo do peso */
+.abaixo{
+background-color: #d0e7ff; /* azul claro */
+}
+
+/* linha peso normal */
+.normal{
+background-color: #d4f7d4; /* verde claro */
+}
+
+/* linha sobrepeso */
+.sobrepeso{
+background-color: #ffe7c2; /* laranja claro */
+}
+
+/* linha obesidade */
+.obesidade{
+background-color: #ffd6d6; /* vermelho claro */
+}
+
+#mensagemErro {
+    font-weight: bold;
+    background-color: #ffe6e6;  /* fundo rosado claro */
+    color: #d8000c;             /* vermelho */
+    padding: 8px;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    opacity: 0;                  /* começa invisível */
+    transition: opacity 0.5s ease; /* transição suave */
+}
+#mensagemErro.show {
+    opacity: 1;                  /* quando ativa, aparece */
+}
